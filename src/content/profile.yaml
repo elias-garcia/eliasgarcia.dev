@@ -20,7 +20,7 @@ skills:
   - label: Web3
     text: Ethereum, Starknet, DeFi, Solidity, viem, wagmi.
   - label: AI
-    text: Agentic engineering, Claude, Orca, MCP servers, agent skills and plugins.
+    text: Agentic engineering, RAG, LlamaIndex, Claude, MCP servers, agent skills and plugins.
   - label: Languages
     text: Spanish (native), English (fluent).
 contact:
