@@ -41,19 +41,15 @@ Before pushing, run `npm run format && npm run build && npm run check:html`.
 - `src/content/`: all content.
   - `profile.yaml`: the profile.
   - `work/`, `projects/`: Home's work and projects, one MDX file per entry.
-  - `sections/`: my own sections (speaking, teaching and education), each a YAML file and a folder of entries.
+  - `sections/`: my own sections, each a YAML file and a folder of entries.
   - `writing/`: the blog's posts.
-  - `interface/`: the few interface texts I've changed from the theme's.
+  - `interface/`: the interface texts that replace the theme's.
 - `src/assets/`: the avatar, the logo, the entries' images and the link previews' saved data.
-- `astro.config.ts`: the site's address and the theme's settings: search off, the indigo accent, Inter and English.
+- `astro.config.ts`: the site's address and the theme's settings.
 
 ## Editing the content
 
-Tomo's README says how to [edit the profile](https://github.com/elias-garcia/tomo#editing-the-profile), [add a Home entry](https://github.com/elias-garcia/tomo#adding-a-home-entry), [add or change a section](https://github.com/elias-garcia/tomo#adding-renaming-or-removing-a-section), [write a post](https://github.com/elias-garcia/tomo#writing-a-post), [change the interface's text](https://github.com/elias-garcia/tomo#changing-the-interfaces-text) and [replace the logo](https://github.com/elias-garcia/tomo#replacing-the-logo). Two notes for this site:
-
-- The CV is full at two pages: a new entry may need `cv: false`, or something else shortened.
-- The profile's `description` repeats About's years of experience, so update both together.
-- With the first published post, replace the last sentence of the profile's `description` with "Now I write about AI and software engineering."
+Tomo's README says how to [edit the profile](https://github.com/elias-garcia/tomo#editing-the-profile), [add a Home entry](https://github.com/elias-garcia/tomo#adding-a-home-entry), [add or change a section](https://github.com/elias-garcia/tomo#adding-renaming-or-removing-a-section), [write a post](https://github.com/elias-garcia/tomo#writing-a-post), [change the interface's text](https://github.com/elias-garcia/tomo#changing-the-interfaces-text) and [replace the logo](https://github.com/elias-garcia/tomo#replacing-the-logo).
 
 A change to how the site looks or works is a change to the theme: it goes to [Tomo](https://github.com/elias-garcia/tomo), and reaches this site with a new version of `astro-tomo`.
 
