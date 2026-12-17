@@ -59,6 +59,6 @@ A change to how the site looks or works is a change to the theme: it goes to [To
 
 ## Deploying
 
-Vercel builds and deploys the site from GitHub: a preview for every pull request and every other branch, production for `main`. A push to `main` goes to production without waiting for the checks. Its build image lacks only NSS of the libraries Chromium needs, so `vercel.json`'s install command installs `nss` first. GitHub Actions runs the checks on every pull request and on `main`, and checks the external links once a month.
+Vercel builds and deploys the site from GitHub: a preview for every pull request and every other branch, production for `main`. A push to `main` goes to production without waiting for the checks. Its build image lacks only NSS of the libraries Chromium needs, so `vercel.json`'s install command installs `nss` first. GitHub Actions runs the checks on every pull request and on `main`, and checks the links to other sites once a month. Links between the site's own pages are left to the theme, whose CI checks the ones it makes.
 
 Page views are counted with Vercel Web Analytics, which the theme turns on when the environment variable `ENABLE_VERCEL_ANALYTICS` is `true` at build time. Set it in the Vercel project's environment variables; `.env.example` lists it for local builds.

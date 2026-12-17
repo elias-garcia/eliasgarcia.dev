@@ -25,7 +25,7 @@ The personal site of its author: Home (a CV) and a blog (Writing), built on Tomo
 `npm run format && npm run build && npm run check:html`
 
 - The build prints the CV with the Chromium that `npm install` brings.
-- The link checks run in CI only.
+- The external link check runs in CI only, once a month.
 
 ## Process
 
