@@ -5,7 +5,7 @@ The personal site of its author: Home (a CV) and a blog (Writing), built on Tomo
 ## What belongs here
 
 - Content in `src/content/`, images and the logo in `src/assets/`, and the theme's settings and the site's address in `astro.config.ts`.
-- The checks (`.github/workflows/`, `lighthouserc.json`, `.htmlvalidate.json`) and the deploy settings (`vercel.json`).
+- The checks (`.github/workflows/`, `.htmlvalidate.json`) and the deploy settings (`vercel.json`).
 - How the site looks or works is the theme's. A change to it goes to Tomo, never here: no components, styles, pages or scripts in this repository.
 
 ## Content
@@ -25,7 +25,7 @@ The personal site of its author: Home (a CV) and a blog (Writing), built on Tomo
 `npm run format && npm run build && npm run check:html`
 
 - The build prints the CV with the Chromium that `npm install` brings.
-- Lighthouse and the link checks run in CI only. Run Lighthouse here (`npm run check:lighthouse`, after a build, in Google Chrome) only to look into a failure there.
+- The link checks run in CI only.
 
 ## Process
 

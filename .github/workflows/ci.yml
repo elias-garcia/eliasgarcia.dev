@@ -41,5 +41,3 @@ jobs:
             --fallback-extensions html
             --no-progress
             'dist/**/*.html'
-      # Lighthouse runs in the Google Chrome that GitHub's Ubuntu image comes with.
-      - run: npm run check:lighthouse

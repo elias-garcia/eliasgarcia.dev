@@ -10,22 +10,12 @@
 
 The personal site of Elías García: a CV on the home page and a blog. It runs on [Tomo](https://github.com/elias-garcia/tomo), a CV and blog theme for [Astro](https://astro.build) that I built and maintain, installed from npm as [`astro-tomo`](https://www.npmjs.com/package/astro-tomo). This repository holds only what is mine: the content, the images, the logo and the theme's settings. Every page, component and style comes from the theme.
 
-<a href="https://pagespeed.web.dev/analysis?url=https://eliasgarcia.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/lighthouse-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset=".github/readme/lighthouse-light.png">
-    <img src=".github/readme/lighthouse-light.png" alt="Lighthouse mobile scores for the site: 100 in Performance, Accessibility, Best practices and SEO. First Contentful Paint 0.9 s, Largest Contentful Paint 1.2 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0, Speed Index 1.3 s." width="840">
-  </picture>
-</a>
-
-Lighthouse scores 100 on mobile and desktop, and CI runs it on every page on every pull request.
-
 ## Requirements
 
 - Node 26
 - On Linux, the system libraries Chromium needs to print the CV: on Debian or Ubuntu, `npx playwright install-deps chromium` installs them
 
-`npm install` brings the Chromium itself, through the theme. `npm run check:lighthouse` also needs Google Chrome.
+`npm install` brings the Chromium itself, through the theme.
 
 ## Getting started
 
@@ -36,15 +26,13 @@ npm run dev
 
 ## Commands
 
-| Command                         | What it does                                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `npm run dev`                   | Starts the dev server, and prints the CV when it starts and each time it restarts                      |
-| `npm run build`                 | Type-checks, fetches link previews, prints the CV and builds `dist/`; fails if the CV passes two pages |
-| `npm run preview`               | Serves the last build                                                                                  |
-| `npm run format`                | Formats with Prettier                                                                                  |
-| `npm run check:html`            | Validates the built pages                                                                              |
-| `npm run check:lighthouse`      | Runs Lighthouse on every page in Google Chrome; CI runs it on every pull request                       |
-| `npm run check:lighthouse:open` | Opens the last Lighthouse report                                                                       |
+| Command              | What it does                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run dev`        | Starts the dev server, and prints the CV when it starts and each time it restarts                      |
+| `npm run build`      | Type-checks, fetches link previews, prints the CV and builds `dist/`; fails if the CV passes two pages |
+| `npm run preview`    | Serves the last build                                                                                  |
+| `npm run format`     | Formats with Prettier                                                                                  |
+| `npm run check:html` | Validates the built pages                                                                              |
 
 Before pushing, run `npm run format && npm run build && npm run check:html`.
 
