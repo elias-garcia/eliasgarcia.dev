@@ -19,9 +19,10 @@ jobs:
         with:
           node-version-file: package.json
           cache: npm
+      # Installs the Chromium that prints the CV during the build, then the
+      # system libraries it needs.
       - run: npm ci
-      # The build prints the CV with Google Chrome.
-      - run: npx playwright install chrome
+      - run: npx playwright install-deps chromium
       - run: npm run build
       # The domain is set once, in astro.config.ts: read it from the build's
       # robots.txt, as a pattern (its dots escaped).

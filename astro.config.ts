@@ -1,139 +1,16 @@
-import { createHash } from "node:crypto";
-import { satteri } from "@astrojs/markdown-satteri";
-import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
-import { transformerNotationHighlight } from "@shikijs/transformers";
-import { defineConfig, envField, fontProviders } from "astro/config";
-import {
-  arrivalScript,
-  searchShortcutScript,
-  viewTransitionStyle,
-  writingInPlaceScript,
-} from "./src/lib/inline-code.ts";
-import { mdastEntryDescriptionPlugin } from "./src/lib/mdast-entry-description.ts";
-import { mdastReadingTimePlugin } from "./src/lib/mdast-reading-time.ts";
-import { cvPrintRoute } from "./src/lib/cv-print-route.ts";
-import { accentMinimal } from "./src/lib/shiki-theme.ts";
-import { site } from "./src/site.config.ts";
+import { defineConfig } from "astro/config";
+import tomo from "astro-tomo";
 
 export default defineConfig({
   site: "https://eliasgarcia.dev",
-  trailingSlash: "never",
-  env: {
-    schema: {
-      // Set to "1" by Vercel's builds, previews included. Any other value
-      // stops the build: it would mean the check below is out of date.
-      VERCEL: envField.enum({
-        context: "server",
-        access: "public",
-        values: ["1"],
-        optional: true,
-      }),
-    },
-  },
-  build: {
-    format: "file",
-    // The CSS is small and all of it is needed for the first paint. Pages no
-    // longer share a cached stylesheet; prefetching fetches the next one.
-    inlineStylesheets: "always",
-  },
-  markdown: {
-    processor: satteri({
-      mdastPlugins: [mdastReadingTimePlugin, mdastEntryDescriptionPlugin],
-      features: {
-        smartPunctuation: { quotes: false, dashes: true, ellipses: true },
-        // A note's back link is named by its reference alone ("1", "1-2"):
-        // the post copy words it (footnoteBack in post.yaml).
-        gfm: { footnotes: { backLabel: "{reference}" } },
-      },
-    }),
-    shikiConfig: {
-      theme: accentMinimal,
-      transformers: [transformerNotationHighlight()],
-    },
-  },
-  // Markdown images get a responsive srcset, with sizes from their own
-  // dimensions; components set their own.
-  image: {
-    layout: "constrained",
-    responsiveStyles: true,
-  },
-  // Hovering or focusing a link to another page of the site loads it ahead
-  // of the click. Downloads and links that open in a new tab opt out.
-  prefetch: { prefetchAll: true },
-  // The policy is a <meta>, which covers only what follows it. Astro puts it
-  // after the <head> the layout writes and before its own styles and scripts,
-  // which it hashes: so scripts that must run before the first render are
-  // head-inline scripts (below), never inline in the layout. Astro has no such
-  // stage for styles, so the layout's one inline style is hashed here: allowed
-  // wherever the <meta> ends up. Headers a <meta> can't carry are in
-  // vercel.json.
-  security: {
-    csp: {
-      directives: [
-        "default-src 'self'",
-        "object-src 'none'",
-        "base-uri 'none'",
-        "form-action 'none'",
-      ],
-      // <style> elements by their hash, and the site's own stylesheets (none
-      // while the CSS is inline: 'self' is Astro's default all the same).
-      // Style attributes are allowed, for the code blocks' inline colours
-      // (Shiki).
-      styleDirective: {
-        resources: [
-          { resource: "'self'", kind: "element" },
-          { resource: "'unsafe-inline'", kind: "attribute" },
-        ],
-        hashes: [
-          {
-            hash: `sha256-${createHash("sha256").update(viewTransitionStyle).digest("base64")}` as const,
-            kind: "element",
-          },
-        ],
-      },
-    },
-  },
   integrations: [
-    cvPrintRoute((command) => command === "dev"),
-    {
-      // Scripts that run before the first render, in this order: the Writing
-      // script reads what the arrival script sets.
-      name: "head-scripts",
-      hooks: {
-        "astro:config:setup": ({ injectScript }) => {
-          if (site.search) {
-            injectScript("head-inline", searchShortcutScript);
-          }
-          injectScript("head-inline", arrivalScript);
-          injectScript("head-inline", writingInPlaceScript);
-        },
-      },
-    },
-    mdx(),
-    sitemap({
-      // The 404 page is served for missing addresses, not found by crawling.
-      filter: (page) => new URL(page).pathname !== "/404",
-      namespaces: { news: false, xhtml: false, image: false, video: false },
+    tomo({
+      // Off, search, its button and ⌘K are left out of the build.
+      search: false,
+      accent: "indigo",
+      font: "Inter",
+      // The pages' `lang` and the language dates are formatted in.
+      locale: "en",
     }),
-  ],
-  fonts: [
-    {
-      provider: fontProviders.google(),
-      name: "Inter",
-      cssVariable: "--font-sans",
-      weights: ["400 600"],
-      // Extended Latin too, so names like "Łukasz" are drawn in Inter, as on
-      // the share images.
-      subsets: ["latin", "latin-ext"],
-      // The base layout preloads only the upright Latin file: a browser
-      // downloads the italic and the extended Latin only for a page that uses
-      // them (their unicode-range).
-      styles: ["normal", "italic"],
-      fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
-      // `fallback`, not `swap`: a cached font (moving between pages) draws
-      // without the fallback's shift, and a first visit still gets it.
-      display: "fallback",
-    },
   ],
 });
